@@ -1,33 +1,82 @@
+<div align="center">
+
 # 训迹 TrainTrace
 
-> 总分会骗人：reward 涨了，可能是走得快了，也可能只是站着不动刷分。TrainTrace 把总分拆开看——哪个分量先掉、哪组真稳、哪个 checkpoint 能用，一眼看清。
+### A Component-Level Diagnostic Console for Robot Reinforcement Learning Logs
 
-机器人强化学习实验日志分析台。单文件 Web 应用：把训练日志 CSV 拖进页面，它先给一句结论，再给证据。日志不上传、本地解析、离线双击就能打开。
+**Total reward lies. TrainTrace opens it up — which component fell first, which run is truly stable, and which checkpoint is worth deploying, all in one glance.**
 
-## 在线体验
+<br>
 
-（GitHub Pages 链接上线后填这里）
+![Single File](https://img.shields.io/badge/Single%20File-HTML-2F5D50)
+![Zero Dependencies](https://img.shields.io/badge/Dependencies-None-527D90)
+![Local Only](https://img.shields.io/badge/Logs-Never%20Uploaded-31866F)
+![Diagnostics](https://img.shields.io/badge/Diagnosis-Component--Level-A85C1A)
+![License](https://img.shields.io/badge/License-MIT-385847)
 
-打开默认加载 6 组示例实验，先看首屏结论，再点开「学习率过大」组的分量拆解看崩塌元凶，最后把自己的训练 CSV 拖进去试。
+<br>
 
-## 功能
+**[Live Demo](https://suibianba12138.github.io/TrainTrace-/)** &nbsp;·&nbsp;
+**[中文说明](#中文说明)** &nbsp;·&nbsp;
+**[How It Works](#how-it-works)**
 
-- **首屏结论横幅**：一句人话总结加三个关键数字（冠军终值、最快达标步数、崩塌情况），数字全部由数据实时算出，点击可定位到对应曲线和 iteration。
-- **reward 分量拆解**：内置 6 组实验（基线 PPO、域随机化、学习率过大、奖励权重-姿态、seed2、seed3），每组带完整指标列（总 reward、速度跟踪、姿态稳定、能耗、摔倒惩罚、episode_length、entropy、value_loss、policy_loss）。分量拆解面板用 sparkline 加占比条展示每个分量，正分量显示贡献百分比，负分量标红「拖累」。
-- **分量级体检诊断**：不只报「崩了」，还指出元凶。例如学习率过大组在约 1330 步崩塌，诊断定位为姿态分量先骤降约 89%、摔倒惩罚同步激增，而速度跟踪基本正常、entropy 回升——疑似接触力异常。结论带真实数值，可点击定位；没有分量列的普通 CSV 自动跳过并提示。
-- **多 seed 聚合**：自动识别同配置不同 seed，生成 mean±std 曲线与阴影带，判断一组配置是真稳还是单 seed 运气好。
-- **实验对决回放**：多组实验同场竞速回放，带解说事件（反超、达标、崩塌）和结算卡。
-- **成长报告卡与论文图导出**：一键生成实验成长报告卡；曲线可导出期刊白底风格的 PNG/SVG 论文图（单栏 88mm / 双栏 180mm，300dpi）。
-- **导入容错与异常标记**：多 CSV 拖拽导入，横轴与指标列自动识别，表头空格、引号、BOM 容错；NaN/Inf、奖励崩塌、长时间平台、剧烈震荡自动标记并逐条解释。
+</div>
 
-## 使用
+---
 
-直接打开 `index.html` 即可，无需安装、无需联网。带 `rew_*` 分量列的日志可直接使用分量诊断，普通 CSV 也可导入对比。
+## Overview
 
-## 背景
+**TrainTrace** is a single-file web app for analyzing robot reinforcement learning training logs. Drop in a CSV, and it gives you a verdict first, then the evidence — no installation, no server, no upload. Your logs never leave the browser.
 
-跑机器人强化学习训练的人最怕两件事：一是半夜崩了没人发现，云端 GPU 按小时计费，钱烧了结果没有；二是 reward 曲线看着涨了，部署上去机器人却站不稳——因为总分里速度跟踪、姿态、能耗、摔倒惩罚混在一起，涨的是哪一项、掉的是哪一项，单看一条曲线根本说不清。TrainTrace 就是为了解决这个问题：先给结论，再给证据，结论可溯源到具体 iteration。
+Reward went up. But did the robot walk faster, or did it just learn to stand still and farm reward? In locomotion training, total reward mixes velocity tracking, posture, energy cost, and fall penalties into one number. When a run collapses at 3 a.m. on a cloud GPU billed by the hour, a single curve cannot tell you why. TrainTrace decomposes the total back into its components and points at the culprit.
 
-## 许可
+| Question you actually ask | How TrainTrace answers |
+| :-- | :-- |
+| Why did this run collapse? | Component-level diagnosis names the first component to fall, with numbers |
+| Is this configuration really better? | Multi-seed aggregation (mean ± std) separates signal from seed luck |
+| Which checkpoint should I deploy? | Stability-aware checkup, not just peak reward |
+| Can I use this curve in my paper? | One-click journal-style PNG/SVG export at 300 dpi |
+
+## Highlights
+
+- **Verdict banner first** — one human sentence plus three key numbers (champion final value, fastest to target, collapse status), all computed live from your data and clickable to the exact iteration.
+- **Reward component decomposition** — six built-in example runs with full metric columns (`reward`, `rew_track_lin_vel`, `rew_orientation`, `rew_energy`, `rew_fall`, `episode_length`, `entropy`, `value_loss`, `policy_loss`). Sparklines and contribution bars show what each component adds — or drags.
+- **Component-level checkup** — not just "it collapsed", but why: in the built-in example, the high-learning-rate run collapses around iteration 1330 because the orientation component drops ~89% first, fall penalties spike, velocity tracking stays normal, and entropy rebounds — a contact-force anomaly signature. Every conclusion carries real numbers and links back to the curve.
+- **Multi-seed aggregation** — same-configuration runs are detected automatically and merged into mean ± std bands.
+- **Experiment duel replay** — runs race side by side with live commentary events (overtakes, target reached, collapse) and a settlement card, built for demos and lab meetings.
+- **Growth report card & paper figures** — shareable report cards, plus journal white/dark PNG and vector SVG export (single-column 88 mm / double-column 180 mm) with an auto-drafted English caption.
+- **Tolerant import, honest anomalies** — multi-CSV drag-and-drop, automatic axis/metric detection, BOM/quote/whitespace tolerance; NaN/Inf, reward collapse, plateaus, and violent oscillation are flagged and explained one by one. Logs without `rew_*` columns still work — component diagnosis is skipped with a clear note.
+
+## How It Works
+
+```text
+CSV logs ──► local parse ──► verdict banner ──► component decomposition
+                                            ├─► checkup diagnosis (clickable evidence)
+                                            ├─► multi-seed aggregation
+                                            ├─► duel replay
+                                            └─► report card / paper figure export
+```
+
+Everything runs client-side in one HTML file. Open `index.html` offline, or use the [live demo](https://suibianba12138.github.io/TrainTrace-/). The demo loads six example runs by default: read the verdict, open the high-learning-rate run's decomposition to see the collapse culprit, then drop in your own log.
+
+> **Design boundary:** TrainTrace diagnoses and visualizes; it does not tune your hyperparameters for you. Conclusions are generated from your numbers and always traceable to a specific iteration — if the data does not support a claim, the tool says so instead of guessing.
+
+## 中文说明
+
+**训迹 TrainTrace** 是机器人强化学习实验日志分析台。把训练日志 CSV 拖进页面，它先给一句结论，再给证据——多组实验同图对比、reward 分量拆解、体检式诊断、实验对决回放、成长报告卡和论文图导出，全在一个 HTML 文件里，日志不上传、本地解析、离线双击就能打开。
+
+跑训练的人最怕两件事：一是半夜崩了没人发现，云端 GPU 按小时计费，钱烧了结果没有；二是 reward 曲线看着涨了，部署上去机器人却站不稳——因为总分里速度跟踪、姿态、能耗、摔倒惩罚混在一起，涨的是哪一项、掉的是哪一项，单看一条曲线根本说不清。
+
+核心功能：
+
+- **首屏结论横幅**：一句人话总结加三个关键数字，点击定位到对应 iteration
+- **分量拆解**：6 组内置示例带完整指标列，正分量显示贡献百分比，负分量标红「拖累」
+- **分量级诊断**：例如学习率过大组约 1330 步崩塌，姿态分量先骤降约 89%，摔倒惩罚激增，速度跟踪基本正常——疑似接触力异常
+- **多 seed 聚合**：mean±std 阴影带，判断真稳还是运气
+- **实验对决回放**：竞速回放加解说事件和结算卡，演示一分钟讲清谁赢、为什么赢
+- **论文图导出**：期刊白底 PNG/SVG，单栏 88mm / 双栏 180mm，300dpi，附英文 caption 草稿
+- **阶段行为化命名**：反复摔倒 → 学会站稳 → 走得更稳 → 基本定型 → 突然不会走了
+
+## License
 
 MIT
