@@ -24,6 +24,14 @@
 
 ---
 
+<div align="center">
+
+<img src="docs/screenshot-overview.png" alt="TrainTrace overview: verdict banner and reward curves with behavior stage bands" width="880">
+
+*Verdict first: champion, fastest to target, and the collapse — with its culprit named.*
+
+</div>
+
 ## Overview
 
 **TrainTrace** is a single-file web app for analyzing robot reinforcement learning training logs. Drop in a CSV, and it gives you a verdict first, then the evidence — no installation, no server, no upload. Your logs never leave the browser.
@@ -46,6 +54,20 @@ Reward went up. But did the robot walk faster, or did it just learn to stand sti
 - **Experiment duel replay** — runs race side by side with live commentary events (overtakes, target reached, collapse) and a settlement card, built for demos and lab meetings.
 - **Growth report card & paper figures** — shareable report cards, plus journal white/dark PNG and vector SVG export (single-column 88 mm / double-column 180 mm) with an auto-drafted English caption.
 - **Tolerant import, honest anomalies** — multi-CSV drag-and-drop, automatic axis/metric detection, BOM/quote/whitespace tolerance; NaN/Inf, reward collapse, plateaus, and violent oscillation are flagged and explained one by one. Logs without `rew_*` columns still work — component diagnosis is skipped with a clear note.
+
+<div align="center">
+
+<img src="docs/screenshot-components.png" alt="Component decomposition panel showing orientation collapse and fall penalty spike" width="880">
+
+*Component decomposition: orientation falls first, fall penalty spikes, velocity tracking stays normal.*
+
+<br>
+
+<img src="docs/screenshot-duel.png" alt="Experiment duel replay on the dark stage with live rankings" width="880">
+
+*Experiment duel: runs race on a dark stage with commentary events and a settlement card.*
+
+</div>
 
 ## How It Works
 
