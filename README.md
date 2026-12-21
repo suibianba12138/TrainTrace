@@ -16,7 +16,7 @@
 
 <br>
 
-**[Live Demo](https://suibianba12138.github.io/TrainTrace-/)** &nbsp;·&nbsp;
+**[Live Demo](https://suibianba12138.github.io/TrainTrace/)** &nbsp;·&nbsp;
 **[中文说明](#中文说明)** &nbsp;·&nbsp;
 **[How It Works](#how-it-works)**
 
@@ -57,7 +57,7 @@ CSV logs ──► local parse ──► verdict banner ──► component deco
                                             └─► report card / paper figure export
 ```
 
-Everything runs client-side in one HTML file. Open `index.html` offline, or use the [live demo](https://suibianba12138.github.io/TrainTrace-/). The demo loads six example runs by default: read the verdict, open the high-learning-rate run's decomposition to see the collapse culprit, then drop in your own log.
+Everything runs client-side in one HTML file. Open `index.html` offline, or use the [live demo](https://suibianba12138.github.io/TrainTrace/). The demo loads six example runs by default: read the verdict, open the high-learning-rate run's decomposition to see the collapse culprit, then drop in your own log.
 
 > **Design boundary:** TrainTrace diagnoses and visualizes; it does not tune your hyperparameters for you. Conclusions are generated from your numbers and always traceable to a specific iteration — if the data does not support a claim, the tool says so instead of guessing.
 
